@@ -83,7 +83,7 @@
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="pedidosCliente.php">
                         <img src="../img/transporte.png" alt="Acompanhamento de pedidos" class="icone-transporte">
                         <span>Acompanhamento de pedidos</span>
                     </a>
