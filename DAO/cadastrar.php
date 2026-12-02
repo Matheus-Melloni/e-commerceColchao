@@ -4,30 +4,33 @@
     use lojaColchoes\Projeto\DAO\Conexao;
     use Exception;
 
-    class Cadastrar {
-        public function cadastrarCliente(
-            Conexao $conexao,
-            string $nome,
-            string $cpf,
-            string $telefone,
-            string $dtNascimento,
-            string $email,
-            string $senha,
-            int $enderecoCodigo
-        ) {
-            try {
-                $conn = $conexao->conectar();
-                $sql = "INSERT INTO cliente (nome, cpf, telefone, dtNascimento, email, senha, endereco_codigo) 
-                        VALUES ('$nome', '$cpf', '$telefone', '$dtNascimento', '$email', '$senha', '$enderecoCodigo')";
-                $result = mysqli_query($conn, $sql);
+    class cadastrar{
 
-                if ($result) {
-                    return "<p style='color: green;'>Cadastrado com sucesso!</p>";
+        public function cadastrarCliente(Conexao $conexao,
+                                         $nome,
+                                         $cpf,
+                                         $telefone,
+                                         $dtNascimento,
+                                         $email,
+                                         $senha,
+                                         $enderecoCodigo)
+        {
+            try{
+                $Conn = $conexao->conectar(); //Essa é a sua conexão com o db
+                $sql = "Insert into cliente(codigo, nome, cpf, telefone, dtNascimento, email, senha, endereco_codigo)
+                        values ('','$nome','$cpf', '$telefone', '$dtNascimento', '$email', '$senha', '$enderecoCodigo')";
+
+                $result = mysqli_query($Conn, $sql);
+
+                if($result){
+                    return "Cadastrado com sucesso";
                 }
-                return "<p style='color: red;'>Não cadastrado: " . mysqli_error($conn) . "</p>";
-            } catch (Exception $erro) {
-                return "<p style='color: red;'>Algo deu errado: " . $erro->getMessage() . "</p>";
+                return "Não cadastrado";
+
+            }catch(Exception $erro){
+                return "Algo deu errado $erro";
             }
-        }
-    }
+        } //fim do método
+
+    }//fim da class
 ?>

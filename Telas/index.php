@@ -20,7 +20,17 @@
         </div>
 
         <div id="pesquisa">
-            <input type="search" placeholder="Pesquisar em toda a loja">
+            <form action="pesquisa.php" method="GET">
+                <input
+                    type="search"
+                    name="pesquisa"
+                    placeholder="Pesquisar em toda a loja"
+                    required
+                >
+                <button type="submit">
+                    <img src="../img/procurar.png" alt="Pesquisar">
+                </button>
+            </form>
         </div>
 
         <nav>
@@ -66,7 +76,7 @@
             <p class="menu-subtitulo">NAVEGAÇÃO RÁPIDA</p>
             <ul>
                 <li>
-                    <a href="#">
+                    <a href="catalogosCliente.php">
                         <img src="../img/more.png" alt="Catálogo de produtos" class="icone-more">
                         <span>Catálogo de produtos</span>
                     </a>
@@ -102,7 +112,7 @@
                 <?php endif; ?>
             </ul>
         </div>
-    </aside>
+    </aside><!--FIM -->
 
     <!-- Carrinho Lateral (Direita) -->
     <aside id="carrinho-lateral">
@@ -153,7 +163,7 @@
             </div>
             <button type="button" id="btn-finalizar-compra">FINALIZAR COMPRA</button>
         </div>
-    </aside>
+    </aside><!--FIM -->
 
     <main>
         <section id="banner">
@@ -179,10 +189,10 @@
         <section id="produtos">
             <h2>Encontre o que procura</h2>
             <div class="categorias-produtos">
-                <figure><img src="../img/colchoes.png" alt="Colchões"><figcaption>COLCHÕES</figcaption></figure>
-                <figure><img src="../img/cama-box.png" alt="Cama box"><figcaption>CAMA BOX</figcaption></figure>
+                <figure><img src="../img/colchao1.png" alt="Colchões"><figcaption>COLCHÕES</figcaption></figure>
+                <figure><img src="../img/camaBox.png" alt="Cama box"><figcaption>CAMA BOX</figcaption></figure>
                 <figure><img src="../img/travesseiro.png" alt="Travesseiros"><figcaption>TRAVESSEIRO</figcaption></figure>
-                <figure><img src="../img/roupa-cama.png" alt="Roupa de cama"><figcaption>ROUPA DE CAMA</figcaption></figure>
+                <figure><img src="../img/roupacama.png" alt="Roupa de cama"><figcaption>ROUPA DE CAMA</figcaption></figure>
             </div>
         </section>
 
@@ -210,24 +220,23 @@
 
         <section id="ofertas">
             <h2>TUDO QUE ESTÁ EM OFERTA</h2>
-            <button type="button" class="anterior"></button>
             <div class="lista-ofertas">
                 <article class="produto">
-                    <img src="../img/produto1.png" alt="Produto em oferta">
+                    <img src="../img/camaCasal.png" alt="Produto em oferta">
                     <button type="button">COMPRAR</button>
                 </article>
                 <article class="produto">
-                    <img src="../img/produto2.png" alt="Produto em oferta">
+                    <img src="../img/camaSolteiro.png" alt="Produto em oferta">
                     <button type="button">COMPRAR</button>
                 </article>
                 <article class="produto">
-                    <img src="../img/produto3.png" alt="Produto em oferta">
+                    <img src="../img/travesseirosOF.png" alt="Produto em oferta">
                     <button type="button">COMPRAR</button>
                 </article>
             </div>
-            <button type="button" class="proximo"></button>
         </section>
     </main>
+
 
     <footer>
         <section id="informacoes">
@@ -265,16 +274,27 @@
         <section id="rodape-inferior">
             <div class="redes-sociais">
                 <h3>NOSSAS REDES SOCIAIS</h3>
-                <a href="#"><img src="../img/instagram.png" alt="Instagram"></a>
-                <a href="#"><img src="../img/whatsapp.png" alt="WhatsApp"></a>
-                <a href="#"><img src="../img/facebook.png" alt="Facebook"></a>
-                <a href="#"><img src="../img/youtube.png" alt="YouTube"></a>
+
+                <a href="https://www.instagram.com" target="_blank">
+                    <img src="../img/instagram.png" alt="Instagram">
+                </a>
+
+                <a href="https://web.whatsapp.com/" target="_blank">
+                    <img src="../img/whatsapp.png" alt="WhatsApp">
+                </a>
+
+                <a href="https://www.facebook.com" target="_blank">
+                    <img src="../img/facebook.png" alt="Facebook">
+                </a>
+
+                <a href="https://www.youtube.com" target="_blank">
+                    <img src="../img/youtube.png" alt="YouTube">
+                </a>
             </div>
             <div class="pagamentos">
                 <h3>FORMAS DE PAGAMENTO</h3>
                 <img src="../img/mastercard.png" alt="Mastercard">
                 <img src="../img/visa.png" alt="Visa">
-                <img src="../img/elo.png" alt="Elo">
                 <img src="../img/pix.png" alt="Pix">
             </div>
         </section>

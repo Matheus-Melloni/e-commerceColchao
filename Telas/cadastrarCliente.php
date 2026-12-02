@@ -1,6 +1,6 @@
 <?php
 namespace lojaColchoes\Projeto\Telas;
-
+session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
@@ -8,63 +8,45 @@ require_once '../DAO/conexao.php';
 require_once '../DAO/cadastrar.php';
 
 use lojaColchoes\Projeto\DAO\Conexao;
-use lojaColchoes\Projeto\DAO\Cadastrar;
-use Throwable;
+use lojaColchoes\Projeto\DAO\cadastrar;
 
 $mensagem = "";
 
 if (isset($_POST['btn_cadastrar'])) {
-    $nome           = $_POST['nome'];
-    $cpf            = preg_replace('/\D/', '', $_POST['cpf']);
-    $dtNascimento   = $_POST['dt_nascimento'];
-    $telefone       = $_POST['telefone'];
-    $email          = $_POST['email'];
-    $senha          = $_POST['senha'];
-    $confirmarSenha = $_POST['confirmar_senha'];
+    $conexao        = new Conexao();
+    $cadastrar      = new cadastrar();
+    $enderecoCodigo = 1;
 
-    if ($senha !== $confirmarSenha) {
-        $mensagem = "<p style='color: red;'>As senhas não coincidem!</p>";
-    } else {
-        try {
-            $conexao   = new Conexao();
-            $cadastrar = new Cadastrar();
-
-            // O código 1 precisa existir na tabela endereco caso haja chave estrangeira
-            $enderecoCodigo = 1;
-
-            $mensagem = $cadastrar->cadastrarCliente(
-                $conexao,
-                $nome,
-                $cpf,
-                $telefone,
-                $dtNascimento,
-                $email,
-                $senha,
-                $enderecoCodigo
-            );
-        } catch (Throwable $e) {
-            $mensagem = "<p style='color: red;'>Erro detectado: " . $e->getMessage() . "</p>";
-        }
-    }
+    $mensagem = $cadastrar->cadastrarCliente(
+        $conexao,
+        $_POST['nome'],
+        $_POST['cpf'],
+        $_POST['telefone'],
+        $_POST['dt_nascimento'],
+        $_POST['email'],
+        $_POST['senha'],
+        $enderecoCodigo
+    );
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cadastrar - Colchões &amp; Camas</title>
+  <title>Cadastrar - Colchões, Camas</title>
   <link rel="icon" href="../img/icone.ico">
   <link rel="stylesheet" href="../css/cssCadastrar.css">
 </head>
 <body>
 
-  <!-- CABEÇALHO -->
+<!-- CABEÇALHO -->
   <header>
     <div id="menu">
-      <a href="index.php">
+      <button type="button" id="abrir-menu" style="background: none; border: none; cursor: pointer;">
         <img src="../img/barramaisopc.png" alt="Menu">
-      </a>
+      </button>
       <span class="titulo-pagina">MINHA CONTA</span>
     </div>
 
@@ -75,22 +57,129 @@ if (isset($_POST['btn_cadastrar'])) {
     <nav>
       <ul>
         <li>
-          <a href="login.php">
+          <a href="loginCliente.php">
             <img src="../img/usuario.png" alt="Minha conta">
             <div class="texto-conta">
-              <small>Olá visitante!</small>
-              <span>Entrar</span>
+              <small>Olá <?= isset($_SESSION['cliente_nome']) ? $_SESSION['cliente_nome'] : 'visitante!' ?></small>
+              <span><?= isset($_SESSION['cliente_nome']) ? 'Minha conta' : 'Entrar' ?></span>
             </div>
           </a>
         </li>
         <li>
-          <a href="#">
+          <a href="#" id="abrir-carrinho">
             <img src="../img/carrinho.png" alt="Carrinho">
           </a>
         </li>
       </ul>
     </nav>
   </header>
+
+    <div id="menu-overlay"></div>
+
+    <!-- Menu Lateral (Esquerda) -->
+    <aside id="menu-lateral">
+        <div class="menu-topo">
+            <span>Dormir bem custa pouco</span>
+            <button type="button" id="fechar-menu" aria-label="Fechar menu">✕</button>
+        </div>
+
+        <div class="menu-conteudo">
+            <p class="menu-subtitulo">NAVEGAÇÃO RÁPIDA</p>
+            <ul>
+                <li>
+                    <a href="#">
+                        <img src="../img/more.png" alt="Catálogo de produtos" class="icone-more">
+                        <span>Catálogo de produtos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <img src="../img/transporte.png" alt="Acompanhamento de pedidos" class="icone-transporte">
+                        <span>Acompanhamento de pedidos</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="<?= isset($_SESSION['cliente_nome']) ? 'grcUsuario.php' : 'loginCliente.php' ?>">
+                        <img src="../img/user.png" alt="Minha conta & Endereço" class="icone-user">
+                        <span>Minha conta & Endereço</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <img src="../img/engrenagem.png" alt="Painel admin" class="icone-engrenagem">
+                        <span>Painel admin</span>
+                    </a>
+                </li>
+
+                <?php if (isset($_SESSION['cliente_nome'])): ?>
+                    <li>
+                        <a href="logout.php">
+                            <span>Sair da conta</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
+            </ul>
+        </div>
+    </aside><!--FIM -->
+
+    <!-- Carrinho Lateral (Direita) -->
+    <aside id="carrinho-lateral">
+        <div class="carrinho-topo">
+            <div class="carrinho-titulo">
+                <img src="../img/carrinhola.png" alt="Meu Carrinho" class="icone-carrinho">
+                <span>Meu Carrinho</span>
+            </div>
+            <button type="button" id="fechar-carrinho" aria-label="Fechar carrinho">✕</button>
+        </div>
+
+        <div class="carrinho-itens">
+            <div class="item-carrinho" data-preco="2190.00">
+                <img src="../img/produto1.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
+                <div class="item-info">
+                    <h4>Colchão Queen Molas Ensacadas Royal Comfort</h4>
+                    <p class="item-preco-unit">R$ 2.190,00</p>
+                    <div class="item-qtd">
+                        <button type="button" class="qtd-menos">-</button>
+                        <span class="qtd-valor">1</span>
+                        <button type="button" class="qtd-mais">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="item-carrinho" data-preco="189.00">
+                <img src="../img/travesseiro.png" alt="Kit 2 Travesseiros Viscoelástico NASA Ergonomic">
+                <div class="item-info">
+                    <h4>Kit 2 Travesseiros Viscoelástico NASA Ergonomic</h4>
+                    <p class="item-preco-unit">R$ 189,00</p>
+                    <div class="item-qtd">
+                        <button type="button" class="qtd-menos">-</button>
+                        <span class="qtd-valor">1</span>
+                        <button type="button" class="qtd-mais">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="carrinho-rodape">
+            <div class="linha-resumo">
+                <span class="rotulo-subtotal">Subtotal:</span>
+                <strong id="carrinho-subtotal">R$ 2.379,00</strong>
+            </div>
+            <div class="linha-resumo linha-pix">
+                <span class="rotulo-pix">Total no Pix (10% OFF):</span>
+                <strong id="carrinho-pix">R$ 2.141,10</strong>
+            </div>
+            <button type="button" id="btn-finalizar-compra">FINALIZAR COMPRA</button>
+        </div>
+    </aside><!--FIM -->
+
+
+
+
+
 
   <!-- CONTEÚDO PRINCIPAL -->
   <main>
@@ -111,38 +200,38 @@ if (isset($_POST['btn_cadastrar'])) {
       <form method="POST">
         <div class="campo">
           <label for="nome">Nome</label>
-          <input type="text" id="nome" name="nome" placeholder="Nome completo" required>
+          <input type="text" id="nome" name="nome" placeholder="Nome completo">
         </div>
 
         <div class="campo">
           <label for="cpf">CPF</label>
-          <input type="text" id="cpf" name="cpf" placeholder="CPF" required>
+          <input type="text" id="cpf" name="cpf" placeholder="CPF">
         </div>
 
         <div class="campo">
           <label for="endereco">Endereço</label>
-          <input type="text" id="endereco" name="endereco" placeholder="Rua exemplo do exemplos" required>
+          <input type="text" id="endereco" name="endereco" placeholder="Rua exemplo do exemplos">
         </div>
 
         <div class="campo">
           <label for="dt_nascimento">Data Nascimento</label>
-          <input type="text" id="dt_nascimento" name="dt_nascimento" placeholder="00/00/0000" maxlength="10" required>
+          <input type="text" id="dt_nascimento" name="dt_nascimento" placeholder="Data de nascimento">
         </div>
 
         <div class="campo">
           <label for="telefone">Telefone</label>
-          <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+          <input type="text" id="telefone" name="telefone" placeholder="(11) 99999-9999">
         </div>
 
         <div class="campo">
           <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+          <input type="text" id="email" name="email" placeholder="seuemail@exemplo.com">
         </div>
 
         <div class="campo">
           <label for="senha">Senha</label>
           <div class="input-senha">
-            <input type="password" id="senha" name="senha" placeholder="Mínimo 12 dígitos" minlength="12" required>
+            <input type="password" id="senha" name="senha" placeholder="Senha">
             <button type="button" class="toggle-senha" data-target="senha">Mostrar</button>
           </div>
         </div>
@@ -150,12 +239,12 @@ if (isset($_POST['btn_cadastrar'])) {
         <div class="campo">
           <label for="confirmar_senha">Confirmar Senha</label>
           <div class="input-senha">
-            <input type="password" id="confirmar_senha" name="confirmar_senha" placeholder="Confirmar senha" minlength="12" required>
+            <input type="password" id="confirmar_senha" name="confirmar_senha" placeholder="Confirmar senha">
             <button type="button" class="toggle-senha" data-target="confirmar_senha">Mostrar</button>
           </div>
         </div>
 
-        <button type="submit" name="btn_cadastrar" class="btn-enviar">Cadastrar</button>
+               <button type="submit" name="btn_cadastrar" class="btn-enviar">Cadastrar</button>
 
         <!-- MENSAGEM DE RETORNO DO PHP -->
         <div class="mensagem-retorno">
@@ -241,6 +330,7 @@ if (isset($_POST['btn_cadastrar'])) {
   </footer>
 
   <script>
+    // Mostrar / Ocultar senha
     document.querySelectorAll('.toggle-senha').forEach((btn) => {
       btn.addEventListener('click', () => {
         const input = document.getElementById(btn.dataset.target);
@@ -251,6 +341,32 @@ if (isset($_POST['btn_cadastrar'])) {
         btn.textContent = isPassword ? 'Ocultar' : 'Mostrar';
       });
     });
+
+    // Abrir e fechar Menu Lateral e Carrinho Lateral
+    const overlay        = document.getElementById('menu-overlay');
+    const menuLateral    = document.getElementById('menu-lateral');
+    const carrinhoLateral = document.getElementById('carrinho-lateral');
+
+    document.getElementById('abrir-menu')?.addEventListener('click', () => {
+      menuLateral?.classList.add('ativo');
+      overlay?.classList.add('ativo');
+    });
+
+    document.getElementById('abrir-carrinho')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      carrinhoLateral?.classList.add('ativo');
+      overlay?.classList.add('ativo');
+    });
+
+    const fecharTudo = () => {
+      menuLateral?.classList.remove('ativo');
+      carrinhoLateral?.classList.remove('ativo');
+      overlay?.classList.remove('ativo');
+    };
+
+    document.getElementById('fechar-menu')?.addEventListener('click', fecharTudo);
+    document.getElementById('fechar-carrinho')?.addEventListener('click', fecharTudo);
+    overlay?.addEventListener('click', fecharTudo);
   </script>
 
 </body>

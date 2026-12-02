@@ -1,6 +1,7 @@
 create database colchoes;
 use colchoes;
 
+
 create table endereco (
     codigo int primary key not null auto_increment,
     logradouro varchar(120) not null,
