@@ -87,14 +87,14 @@ if (isset($_POST['btn_cadastrar'])) {
             <p class="menu-subtitulo">NAVEGAÇÃO RÁPIDA</p>
             <ul>
                 <li>
-                    <a href="#">
+                    <a href="catalogosCliente.php">
                         <img src="../img/more.png" alt="Catálogo de produtos" class="icone-more">
                         <span>Catálogo de produtos</span>
                     </a>
                 </li>
 
                 <li>
-                    <a href="#">
+                    <a href="pedidosCliente.php">
                         <img src="../img/transporte.png" alt="Acompanhamento de pedidos" class="icone-transporte">
                         <span>Acompanhamento de pedidos</span>
                     </a>

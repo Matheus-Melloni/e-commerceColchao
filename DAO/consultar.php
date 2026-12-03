@@ -1,9 +1,9 @@
 <?php
-namespace lojaColchoes\Projeto\DAO;
+    namespace lojaColchoes\Projeto\DAO;
 
-use Exception;
+    use Exception;
 
-class Consultar
+    class Consultar
 {
     public function loginCliente(Conexao $conexao, string $email, string $senha)
     {
@@ -28,6 +28,25 @@ class Consultar
             return false; // E-mail não encontrado ou senha incorreta
         } catch (Exception $erro) {
             return false;
+        }
+    }
+
+    public function listarProdutos(Conexao $conexao)
+    {
+        try {
+            $conn = $conexao->conectar();
+            $sql = "SELECT * FROM produto ORDER BY codigo DESC";
+            $result = mysqli_query($conn, $sql);
+
+            $produtos = [];
+            if ($result) {
+                while ($row = mysqli_fetch_assoc($result)) {
+                    $produtos[] = $row;
+                }
+            }
+            return $produtos;
+        } catch (Exception $erro) {
+            return [];
         }
     }
 }

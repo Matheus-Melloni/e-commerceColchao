@@ -49,6 +49,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+
+
+
+
+        if (isset($_POST['btn_atualizar_dados'])) {
+        if (!empty($_POST['nome'])) {
+            $mensagem = $atualizar->atualizarCliente($conexao, $codigoCliente, 'nome', $_POST['nome']);
+            $_SESSION['cliente_nome'] = $_POST['nome'];
+        }
+
+        if (!empty($_POST['cpf'])) {
+            $mensagem = $atualizar->atualizarCliente($conexao, $codigoCliente, 'cpf', $_POST['cpf']);
+        }
+
+        if (!empty($_POST['nascimento'])) {
+            $mensagem = $atualizar->atualizarCliente($conexao, $codigoCliente, 'dtNascimento', $_POST['nascimento']);
+        }
+
+        if (!empty($_POST['email'])) {
+            $mensagem = $atualizar->atualizarCliente($conexao, $codigoCliente, 'email', $_POST['email']);
+        }
+
+        // Atualização do telefone
+        if (!empty($_POST['telefone'])) {
+            $mensagem = $atualizar->atualizarCliente(
+                $conexao,
+                $codigoCliente,
+                'telefone',
+                $_POST['telefone']
+            );
+        }
+    }
+
     // 2. Formulário de Alterar Senha
     if (isset($_POST['btn_atualizar_senha'])) {
         $novaSenha      = $_POST['nova_senha'] ?? '';

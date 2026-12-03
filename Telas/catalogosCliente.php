@@ -1,3 +1,18 @@
+<?php
+    session_start();
+    require_once '../DAO/conexao.php';
+    require_once '../DAO/consultar.php';
+
+    use lojaColchoes\Projeto\DAO\Conexao;
+    use lojaColchoes\Projeto\DAO\Consultar; // Ajuste conforme o nome da sua classe
+
+    $conexao = new Conexao();
+    $consultar = new Consultar();
+    $listaProdutos = $consultar->listarProdutos($conexao);
+    $totalProdutos = count($listaProdutos);
+?>
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -168,7 +183,7 @@
             <div class="ordenacao">
                 <span class="rotulo">VISUALIZAÇÃO DO PRODUTO</span>
                 <div>
-                    <span>8 produtos encontrados</span>
+                    <span><?= $totalProdutos ?> produto(s) encontrado(s)</span>
                     <select aria-label="Ordenar produtos">
                         <option>Ordenar: Mais vendidos</option>
                         <option>Menor preço</option>
@@ -225,85 +240,39 @@
                 </div>
             </aside>
 
-            <section id="lista-produtos">
-                <article class="card-produto">
-                    <img src="../img/produto-1.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
-                    <div class="card-info">
-                        <span class="categoria">Colchões • Molas Ensacadas</span>
-                        <h2>Colchão Queen Molas Ensacadas Royal Comfort</h2>
-                        <p class="specs">158×198×32cm • Pillow Top EuroPillow • Suporta até 140kg</p>
-                        <del>R$ 1.990,00</del>
-                        <p class="preco">R$ 1.971,00 <small>no Pix (10% OFF)</small></p>
-                        <p class="parcelas">ou R$ 2.190,00 em até 12x de R$182,50 sem juros</p>
-                        <button type="button">Comprar</button>
-                    </div>
-                </article>
+<section id="lista-produtos">
+    <?php if ($totalProdutos > 0): ?>
+        <?php foreach ($listaProdutos as $prod): ?>
+            <?php
+                // Define os preços e descontos dinamicamente
+                $precoBase = ($prod['emOferta'] == 1 && !empty($prod['precoOferta'])) ? $prod['precoOferta'] : $prod['preco'];
+                $precoPix = $precoBase * 0.90; // 10% OFF no Pix
+                $valorParcela = $precoBase / 12;
+            ?>
+            <article class="card-produto">
+                <!-- Como a tabela produto ainda não tem coluna de imagem, usa uma imagem padrão -->
+                <img src="../img/produto-1.png" alt="<?= htmlspecialchars($prod['nome']) ?>">
 
-                <article class="card-produto">
-                    <img src="../img/produto-2.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
-                    <div class="card-info">
-                        <span class="categoria">Colchões • Molas Ensacadas</span>
-                        <h2>Colchão Queen Molas Ensacadas Royal Comfort</h2>
-                        <p class="specs">158×198×32cm • Pillow Top EuroPillow • Suporta até 140kg</p>
-                        <del>R$ 1.990,00</del>
-                        <p class="preco">R$ 1.971,00 <small>no Pix (10% OFF)</small></p>
-                        <p class="parcelas">ou R$ 2.190,00 em até 12x de R$182,50 sem juros</p>
-                        <button type="button">Comprar</button>
-                    </div>
-                </article>
+                <div class="card-info">
+                    <span class="categoria"><?= htmlspecialchars($prod['materiais']) ?></span>
+                    <h2><?= htmlspecialchars($prod['nome']) ?></h2>
+                    <p class="specs"><?= htmlspecialchars($prod['medidas']) ?> • <?= htmlspecialchars($prod['descricaoCurta']) ?></p>
 
-                <article class="card-produto">
-                    <img src="../img/produto-3.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
-                    <div class="card-info">
-                        <span class="categoria">Colchões • Molas Ensacadas</span>
-                        <h2>Colchão Queen Molas Ensacadas Royal Comfort</h2>
-                        <p class="specs">158×198×32cm • Pillow Top EuroPillow • Suporta até 140kg</p>
-                        <del>R$ 1.990,00</del>
-                        <p class="preco">R$ 1.971,00 <small>no Pix (10% OFF)</small></p>
-                        <p class="parcelas">ou R$ 2.190,00 em até 12x de R$182,50 sem juros</p>
-                        <button type="button">Comprar</button>
-                    </div>
-                </article>
+                    <?php if ($prod['emOferta'] == 1 && !empty($prod['precoOferta'])): ?>
+                        <del>R$ <?= number_format($prod['preco'], 2, ',', '.') ?></del>
+                    <?php endif; ?>
 
-                <article class="card-produto">
-                    <img src="../img/produto-4.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
-                    <div class="card-info">
-                        <span class="categoria">Colchões • Molas Ensacadas</span>
-                        <h2>Colchão Queen Molas Ensacadas Royal Comfort</h2>
-                        <p class="specs">158×198×32cm • Pillow Top EuroPillow • Suporta até 140kg</p>
-                        <del>R$ 1.990,00</del>
-                        <p class="preco">R$ 1.971,00 <small>no Pix (10% OFF)</small></p>
-                        <p class="parcelas">ou R$ 2.190,00 em até 12x de R$182,50 sem juros</p>
-                        <button type="button">Comprar</button>
-                    </div>
-                </article>
+                    <p class="preco">R$ <?= number_format($precoPix, 2, ',', '.') ?> <small>no Pix (10% OFF)</small></p>
+                    <p class="parcelas">ou R$ <?= number_format($precoBase, 2, ',', '.') ?> em até 12x de R$ <?= number_format($valorParcela, 2, ',', '.') ?> sem juros</p>
+                    <button type="button">Comprar</button>
+                </div>
+            </article>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>Nenhum produto cadastrado no momento.</p>
+    <?php endif; ?>
+</section>
 
-                <article class="card-produto">
-                    <img src="../img/produto-5.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
-                    <div class="card-info">
-                        <span class="categoria">Colchões • Molas Ensacadas</span>
-                        <h2>Colchão Queen Molas Ensacadas Royal Comfort</h2>
-                        <p class="specs">158×198×32cm • Pillow Top EuroPillow • Suporta até 140kg</p>
-                        <del>R$ 1.990,00</del>
-                        <p class="preco">R$ 1.971,00 <small>no Pix (10% OFF)</small></p>
-                        <p class="parcelas">ou R$ 2.190,00 em até 12x de R$182,50 sem juros</p>
-                        <button type="button">Comprar</button>
-                    </div>
-                </article>
-
-                <article class="card-produto">
-                    <img src="../img/produto-6.png" alt="Colchão Queen Molas Ensacadas Royal Comfort">
-                    <div class="card-info">
-                        <span class="categoria">Colchões • Molas Ensacadas</span>
-                        <h2>Colchão Queen Molas Ensacadas Royal Comfort</h2>
-                        <p class="specs">158×198×32cm • Pillow Top EuroPillow • Suporta até 140kg</p>
-                        <del>R$ 1.990,00</del>
-                        <p class="preco">R$ 1.971,00 <small>no Pix (10% OFF)</small></p>
-                        <p class="parcelas">ou R$ 2.190,00 em até 12x de R$182,50 sem juros</p>
-                        <button type="button">Comprar</button>
-                    </div>
-                </article>
-            </section>
         </div>
     </main>
 
