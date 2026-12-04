@@ -22,7 +22,7 @@ if (isset($_POST['btn_entrar'])) {
         $conn    = $conexao->conectar();
 
         $emailLimpo = mysqli_real_escape_string($conn, $email);
-        $sql        = "SELECT codigo, nome, email, senha FROM cliente WHERE email = '$emailLimpo' LIMIT 1";
+        $sql        = "SELECT codigo, nome, email, senha, tipo FROM cliente WHERE email = '$emailLimpo' LIMIT 1";
         $result     = mysqli_query($conn, $sql);
 
         if ($result && mysqli_num_rows($result) > 0) {
@@ -32,6 +32,7 @@ if (isset($_POST['btn_entrar'])) {
                 $_SESSION['cliente_codigo'] = $cliente['codigo'];
                 $_SESSION['cliente_nome']   = $cliente['nome'];
                 $_SESSION['cliente_email']  = $cliente['email'];
+                $_SESSION['cliente_tipo']   = $cliente['tipo'];
 
                 header("Location: index.php");
                 exit;
@@ -52,41 +53,13 @@ if (isset($_POST['btn_entrar'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Minha Conta - Colchões e Camas</title>
+    <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/cssLogin.css">
     <link rel="icon" href="../img/icone.ico">
-</head>
+</head> 
 <body>
-    <header>
-        <div id="menu">
-            <a href="index.php">
-                <img src="../img/barramaisopc.png" alt="Menu">
-            </a>
-            <span class="titulo-pagina">MINHA CONTA</span>
-        </div>
 
-        <div id="pesquisa">
-            <input type="search" placeholder="Pesquisar em toda a loja">
-        </div>
-
-        <nav>
-            <ul>
-                <li>
-                    <a href="loginCliente.php">
-                        <img src="../img/usuario.png" alt="Minha conta">
-                        <div class="texto-conta">
-                            <small>Olá visitante!</small>
-                            <span>Entrar</span>
-                        </div>
-                    </a>
-                </li>
-                <li>
-                    <a href="#">
-                        <img src="../img/carrinho.png" alt="Carrinho">
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+    <?php require_once __DIR__ . '/../DAO/layoutTopo.php'; ?>
 
     <main>
         <section id="navegacao-conta">
@@ -164,68 +137,7 @@ if (isset($_POST['btn_entrar'])) {
         </div>
     </main>
 
-    <footer>
-        <section id="informacoes">
-            <div class="sobre-loja">
-                <img src="../img/logo.png" alt="Logotipo">
-                <p>
-                    Dormir bem custa pouco.
-                    Oferecemos as melhores soluções
-                    em colchões e camas para o seu
-                    descanso, com entrega de
-                    qualidade garantida.
-                </p>
-            </div>
-
-            <div class="links-uteis">
-                <h3>LINKS ÚTEIS</h3>
-                <ul>
-                    <li><a href="#">Quem Somos</a></li>
-                    <li><a href="#">Nossas Lojas</a></li>
-                    <li><a href="#">Trabalhe Conosco</a></li>
-                    <li><a href="#">Políticas de Privacidade</a></li>
-                    <li><a href="#">Termos de Uso</a></li>
-                    <li><a href="#">Blog</a></li>
-                </ul>
-            </div>
-
-            <div class="contato">
-                <h3>FALE CONOSCO</h3>
-                <ul>
-                    <li>Central de Ajuda / FAQ</li>
-                    <li>Fale Conosco</li>
-                    <li>Meus Pedidos</li>
-                    <li>Trocas e Devoluções</li>
-                    <li>Políticas de Entrega</li>
-                    <li>atendimento@colchoes.com.br</li>
-                    <li>(11) 99999-9999</li>
-                </ul>
-            </div>
-        </section>
-
-        <section id="rodape-inferior">
-            <div class="redes-sociais">
-                <h3>NOSSAS REDES SOCIAIS</h3>
-                <a href="#"><img src="../img/instagram.png" alt="Instagram"></a>
-                <a href="#"><img src="../img/whatsapp.png" alt="WhatsApp"></a>
-                <a href="#"><img src="../img/facebook.png" alt="Facebook"></a>
-                <a href="#"><img src="../img/youtube.png" alt="YouTube"></a>
-            </div>
-
-            <div class="pagamentos">
-                <h3>FORMAS DE PAGAMENTO</h3>
-                <img src="../img/mastercard.png" alt="Mastercard">
-                <img src="../img/visa.png" alt="Visa">
-                <img src="../img/elo.png" alt="Elo">
-                <img src="../img/pix.png" alt="Pix">
-            </div>
-        </section>
-
-        <div id="copyright">
-            <p>© 2026 Colchões e Camas. Todos os direitos reservados.</p>
-            <p>CNPJ: 00.000.000/0001-00</p>
-        </div>
-    </footer>
+    <?php require_once __DIR__ . '/../DAO/layoutRodape.php'; ?>
 
     <script>
         const toggleBtn = document.getElementById('toggleSenha');

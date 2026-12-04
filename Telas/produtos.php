@@ -6,52 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Detalhes do Produto - Colchões e Camas</title>
-
-    <link rel="stylesheet" href="../css/cssProduto.css">
-    <link rel="icon" href="../img/icone.ico">
+    <link rel="stylesheet" href="../css/layout.css">
     <link rel="stylesheet" href="../css/cssProdutos.css">
+    <link rel="icon" href="../img/icone.ico">
 </head>
 
 <body>
 
-    <!-- CABEÇALHO -->
-    <header>
+    <?php require_once __DIR__ . '/../DAO/layoutTopo.php'; ?>
 
-        <div id="menu">
-            <a href="index.html">
-                <img src="../img/barramaisopc.png" alt="Menu">
-            </a>
-            <span class="titulo-pagina">MINHA CONTA</span>
-        </div>
-
-        <div id="pesquisa">
-            <input type="search" placeholder="Pesquisar em toda a loja">
-        </div>
-
-        <nav>
-            <ul>
-                <li>
-                    <a href="login.html">
-                        <img src="../img/usuario.webp" alt="Minha conta">
-                        <div class="texto-conta">
-                            <small>Olá visitante!</small>
-                            <span>Entrar</span>
-                        </div>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#">
-                        <img src="../img/carrinho.png" alt="Carrinho">
-                    </a>
-                </li>
-            </ul>
-        </nav>
-
-    </header>
-
-
-    <!-- CONTEÚDO PRINCIPAL -->
     <main>
 
         <!-- BARRA DE NAVEGAÇÃO (BREADCRUMB) -->
@@ -192,18 +155,7 @@
 
     </main>
 
-
-    <!-- RODAPÉ -->
-    <footer>
-        <div id="rodape-simples">
-            <span>Sua conta. Seu espaço.</span>
-            <div class="links-rodape">
-                <a href="#">Atendimento</a>
-                <a href="#">Privacidade</a>
-                <a href="#">Termos de uso</a>
-            </div>
-        </div>
-    </footer>
+    <?php require_once __DIR__ . '/../DAO/layoutRodape.php'; ?>
 
 </body>
 </html>

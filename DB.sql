@@ -23,6 +23,7 @@ create table cliente (
     dtNascimento date not null,
     email varchar(150) not null,
     senha varchar(255) not null,
+    tipo varchar(20) not null default 'cliente',
     endereco_codigo int not null
 ) engine=innodb;
 

@@ -2,99 +2,154 @@
     namespace lojaColchoes\Projeto\Telas;
     use Exception;
 
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    if (!isset($_SESSION['cliente_tipo']) || $_SESSION['cliente_tipo'] !== 'admin') {
+        header('Location: loginCliente.php');
+        exit;
+    }
+
     require_once '../DAO/conexao.php';
     require_once '../DAO/cadastrarProduto.php';
 
     use lojaColchoes\Projeto\DAO\Conexao;
-    use lojaColchoes\Projeto\DAO\cadastrar; 
+    use lojaColchoes\Projeto\DAO\cadastrar;
 
     $conexao = new Conexao();
-    $cadastrar = new cadastrar(); 
-?>
+    $cadastrar = new cadastrar();
 
+    $mensagem = "";
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['nome'])) {
+        $nome              = $_POST['nome'];
+        $descricaoCurta    = $_POST['descricaoCurta'];
+        $descricaoCompleta = $_POST['descricaoCompleta'];
+        $medidas           = $_POST['medidas'];
+        $materiais         = $_POST['materiais'];
+        $preco             = $_POST['preco'];
+        $precoOferta       = $_POST['precoOferta'];
+        $estoque           = $_POST['estoque'];
+        $emOferta          = $_POST['emOferta'];
+        $recomendado       = $_POST['recomendado'];
+        $categoriaCodigo   = $_POST['categoriaCodigo'];
+        $tamanhoCodigo     = $_POST['tamanhoCodigo'];
+
+        $mensagem = $cadastrar->cadastrarProduto(
+            $conexao,
+            $nome,
+            $descricaoCurta,
+            $descricaoCompleta,
+            $medidas,
+            $materiais,
+            $preco,
+            $precoOferta,
+            $estoque,
+            $emOferta,
+            $recomendado,
+            $categoriaCodigo,
+            $tamanhoCodigo
+        );
+    }
+?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastrar Produto</title>
+    <title>Painel Admin - Cadastrar Produto</title>
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/cssAdmin.css">
+    <link rel="icon" href="../img/icone.ico">
 </head>
 <body>
-    <h1>Cadastrar Produto</h1>
-    <form method="POST">
-        <label>Nome: </label>
-        <input type="text" id="nome" name="nome"/><br><br>
+    <?php require_once __DIR__ . '/../DAO/layoutTopo.php'; ?>
 
-        <label>Descrição Curta: </label>
-        <input type="text" id="descricaoCurta" name="descricaoCurta"/><br><br>
+    <main>
+        <section class="painel-adm">
+            <div class="topo-adm">
+                <div>
+                    <span>ÁREA ADMINISTRATIVA</span>
+                    <h1>Cadastrar Produto</h1>
+                </div>
+                <a href="index.php" class="btn-voltar">Voltar para a loja</a>
+            </div>
 
-        <label>Descrição Completa: </label>
-        <textarea id="descricaoCompleta" name="descricaoCompleta"></textarea><br><br>
+            <?php if ($mensagem !== ""): ?>
+                <div class="mensagem-retorno">
+                    <?= htmlspecialchars($mensagem) ?>
+                </div>
+            <?php endif; ?>
 
-        <label>Medidas: </label>
-        <input type="text" id="medidas" name="medidas"/><br><br>
+            <form method="POST">
+                <div class="grid-form">
+                    <div class="campo campo-full">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
 
-        <label>Materiais: </label>
-        <input type="text" id="materiais" name="materiais"/><br><br>
+                    <div class="campo campo-full">
+                        <label for="descricaoCurta">Descrição Curta</label>
+                        <input type="text" id="descricaoCurta" name="descricaoCurta">
+                    </div>
 
-        <label>Preço: </label>
-        <input type="text" id="preco" name="preco"/><br><br>
+                    <div class="campo campo-full">
+                        <label for="descricaoCompleta">Descrição Completa</label>
+                        <textarea id="descricaoCompleta" name="descricaoCompleta"></textarea>
+                    </div>
 
-        <label>Preço Oferta: </label>
-        <input type="text" id="precoOferta" name="precoOferta"/><br><br>
+                    <div class="campo">
+                        <label for="medidas">Medidas</label>
+                        <input type="text" id="medidas" name="medidas">
+                    </div>
 
-        <label>Estoque: </label>
-        <input type="number" id="estoque" name="estoque"/><br><br>
+                    <div class="campo">
+                        <label for="materiais">Materiais</label>
+                        <input type="text" id="materiais" name="materiais">
+                    </div>
 
-        <label>Em Oferta (0 ou 1): </label>
-        <input type="number" id="emOferta" name="emOferta"/><br><br>
+                    <div class="campo">
+                        <label for="preco">Preço</label>
+                        <input type="text" id="preco" name="preco">
+                    </div>
 
-        <label>Recomendado (0 ou 1): </label>
-        <input type="number" id="recomendado" name="recomendado"/><br><br>
+                    <div class="campo">
+                        <label for="precoOferta">Preço Oferta</label>
+                        <input type="text" id="precoOferta" name="precoOferta">
+                    </div>
 
-        <label>Código da Categoria: </label>
-        <input type="number" id="categoriaCodigo" name="categoriaCodigo"/><br><br>
+                    <div class="campo">
+                        <label for="estoque">Estoque</label>
+                        <input type="number" id="estoque" name="estoque">
+                    </div>
 
-        <label>Código do Tamanho: </label>
-        <input type="number" id="tamanhoCodigo" name="tamanhoCodigo"/><br><br>
+                    <div class="campo">
+                        <label for="emOferta">Em Oferta (0 ou 1)</label>
+                        <input type="number" id="emOferta" name="emOferta" min="0" max="1">
+                    </div>
 
-        <button type="submit">Cadastrar</button>
-    </form>
+                    <div class="campo">
+                        <label for="recomendado">Recomendado (0 ou 1)</label>
+                        <input type="number" id="recomendado" name="recomendado" min="0" max="1">
+                    </div>
 
-    <?php
-        if(isset($_POST['nome'])){
-            $nome              = $_POST['nome'];
-            $descricaoCurta    = $_POST['descricaoCurta'];
-            $descricaoCompleta = $_POST['descricaoCompleta'];
-            $medidas           = $_POST['medidas'];
-            $materiais         = $_POST['materiais'];
-            $preco             = $_POST['preco'];
-            $precoOferta       = $_POST['precoOferta'];
-            $estoque           = $_POST['estoque'];
-            $emOferta          = $_POST['emOferta'];
-            $recomendado       = $_POST['recomendado'];
-            $categoriaCodigo   = $_POST['categoriaCodigo'];
-            $tamanhoCodigo     = $_POST['tamanhoCodigo'];
+                    <div class="campo">
+                        <label for="categoriaCodigo">Código da Categoria</label>
+                        <input type="number" id="categoriaCodigo" name="categoriaCodigo">
+                    </div>
 
-            $mensagem = $cadastrar->cadastrarProduto($conexao,
-                                                     $nome,
-                                                     $descricaoCurta,
-                                                     $descricaoCompleta,
-                                                     $medidas,
-                                                     $materiais,
-                                                     $preco,
-                                                     $precoOferta,
-                                                     $estoque,
-                                                     $emOferta,
-                                                     $recomendado,
-                                                     $categoriaCodigo,
-                                                     $tamanhoCodigo);
-            echo $mensagem;
-        }else{
-            echo "Preencha os campos!";
-        }
-    ?>
-    <br><br>
-    <button><a href="../Telas/index.php">Voltar</a></button>
+                    <div class="campo campo-full">
+                        <label for="tamanhoCodigo">Código do Tamanho</label>
+                        <input type="number" id="tamanhoCodigo" name="tamanhoCodigo">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-salvar">Cadastrar Produto</button>
+            </form>
+        </section>
+    </main>
+
+    <?php require_once __DIR__ . '/../DAO/layoutRodape.php'; ?>
 </body>
 </html>

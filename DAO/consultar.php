@@ -13,7 +13,7 @@
             // Previne SQL Injection básico no email
             $email = mysqli_real_escape_string($conn, $email);
 
-            $sql = "SELECT codigo, nome, email, senha FROM cliente WHERE email = '$email' LIMIT 1";
+            $sql = "SELECT codigo, nome, email, senha, tipo FROM cliente WHERE email = '$email' LIMIT 1";
             $result = mysqli_query($conn, $sql);
 
             if ($result && mysqli_num_rows($result) > 0) {
